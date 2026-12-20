@@ -1,0 +1,265 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Security Operations Dashboard Design System (security-dashboard-ui-spec.md) */
+:root {
+  /* Default App Theme: Near-black #0A0A0A with #E5FF8F accent */
+  --forensic-bg: #0A0A0A;
+  --forensic-canvas: #0A0A0A;
+  --forensic-surface: #161616;
+  --forensic-surface-raised: #1A1A1A;
+  --forensic-border: #2A2A2A;
+  --forensic-border-muted: #383838;
+  --forensic-text: #FFFFFF;
+  --forensic-text-muted: #9A9A9A;
+  --forensic-text-dim: #666666;
+  --forensic-accent: #E5FF8F;
+  --forensic-accent-hover: #EDFFB1;
+  --forensic-teal: #7CFF6B;
+  --forensic-amber: #E5D34F;
+  --forensic-rose: #FF5C5C;
+}
+
+.dark {
+  --forensic-bg: #0A0A0A;
+  --forensic-canvas: #0A0A0A;
+  --forensic-surface: #161616;
+  --forensic-surface-raised: #1A1A1A;
+  --forensic-border: #2A2A2A;
+  --forensic-border-muted: #383838;
+  --forensic-text: #FFFFFF;
+  --forensic-text-muted: #9A9A9A;
+  --forensic-text-dim: #666666;
+  --forensic-accent: #E5FF8F;
+  --forensic-accent-hover: #EDFFB1;
+  --forensic-teal: #7CFF6B;
+  --forensic-amber: #E5D34F;
+  --forensic-rose: #FF5C5C;
+}
+
+body {
+  color: var(--forensic-text);
+  background-color: var(--forensic-bg);
+  min-height: 100vh;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Compact forensic scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A2A2A;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E5FF8F;
+}
+
+::selection {
+  background: rgba(229, 255, 143, 0.3);
+  color: #E5FF8F;
+}
+
+/* Law Enforcement Print & Statutory Order Formatting */
+@media print {
+
+  header,
+  nav,
+  aside,
+  footer,
+  .no-print,
+  button,
+  input,
+  select,
+  textarea,
+  .backdrop-blur-sm {
+    display: none !important;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-family: "Times New Roman", Times, Georgia, serif !important;
+    font-size: 11pt !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .fixed.inset-0 {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  .print-document-container {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-content {
+    display: block !important;
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+    font-family: "Times New Roman", Times, Georgia, serif !important;
+    line-height: 1.5 !important;
+    font-size: 11pt !important;
+    padding: 10mm 15mm !important;
+    white-space: pre-wrap !important;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 15mm 15mm 15mm 15mm;
+  }
+}
+
+/* Graph Canvas — Dot-Grid Background */
+.graph-canvas-grid {
+  background-color: #0A0A0A;
+  background-image: radial-gradient(circle, #2A2A2A 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+  background-position: center center;
+}
+
+.dark .graph-canvas-grid {
+  background-color: #0A0A0A;
+  background-image: radial-gradient(circle, #2A2A2A 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+  background-position: center center;
+}
+
+/* Graph Canvas — Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out both;
+}
+
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-left {
+  animation: slideLeft 0.25s ease-out both;
+}
+
+@keyframes nodePulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(229, 255, 143, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgba(229, 255, 143, 0);
+  }
+}
+
+.animate-node-pulse {
+  animation: nodePulse 2s ease-in-out infinite;
+}
+
+@keyframes edgeGlow {
+
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-edge-glow {
+  animation: edgeGlow 1.5s ease-in-out infinite;
+}
+
+/* 4-Step Pipeline Stepper Animations */
+@keyframes stepperSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-stepper-spin {
+  animation: stepperSpin 3s linear infinite;
+}
+
+@keyframes stepperPop {
+  0% {
+    transform: scale(0.85);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-stepper-pop {
+  animation: stepperPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes stepperShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-stepper-shimmer {
+  background-size: 200% 100%;
+  animation: stepperShimmer 2s linear infinite;
+}
