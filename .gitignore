@@ -62,3 +62,21 @@ desktop.ini
 .idea/
 *.swp
 *.swo
+
+# Hardhat / contracts
+contracts/node_modules/
+contracts/artifacts/
+contracts/cache/
+contracts/typechain-types/
+contracts/coverage/
+contracts/coverage.json
+contracts/.env
+
+# Claude Code local overrides
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Keys (never commit)
+*.pem
+*.key
+*.keystore

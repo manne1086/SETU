@@ -1,0 +1,178 @@
+{
+  "people": {
+    "sohan": {
+      "phase": "A"
+    },
+    "manne": {
+      "phase": "A"
+    },
+    "charan": {
+      "phase": "B"
+    },
+    "abbu": {
+      "phase": "B"
+    }
+  },
+  "artifacts": {
+    "interfaces": {
+      "owner": "sohan + manne",
+      "path": "docs/INTERFACES.md"
+    },
+    "roles_contract": {
+      "owner": "sohan",
+      "path": "contracts/contracts/SetuRoles.sol"
+    },
+    "case_contract": {
+      "owner": "sohan",
+      "path": "contracts/contracts/CaseRegistry.sol"
+    },
+    "freeze_contract": {
+      "owner": "sohan",
+      "path": "contracts/contracts/FreezeRequestManager.sol"
+    },
+    "amoy_deployment": {
+      "owner": "sohan",
+      "path": "contracts/deployments/amoy.json"
+    },
+    "abi_case": {
+      "owner": "sohan",
+      "path": "frontend/lib/abi/CaseRegistry.json"
+    },
+    "abi_freeze": {
+      "owner": "sohan",
+      "path": "frontend/lib/abi/FreezeRequestManager.json"
+    },
+    "abi_roles": {
+      "owner": "sohan",
+      "path": "frontend/lib/abi/SetuRoles.json"
+    },
+    "chain_router": {
+      "owner": "manne",
+      "path": "backend/app/api/v1/chain.py"
+    },
+    "chain_indexer": {
+      "owner": "abbu",
+      "path": "backend/app/workers/chain_indexer.py"
+    }
+  },
+  "features": {
+    "F1": {
+      "owner": "sohan",
+      "name": "Contracts",
+      "needs": [
+        "interfaces"
+      ]
+    },
+    "F2": {
+      "owner": "sohan",
+      "name": "Deploy and verify on Amoy",
+      "needs": [
+        "roles_contract",
+        "case_contract",
+        "freeze_contract"
+      ]
+    },
+    "F3": {
+      "owner": "manne",
+      "name": "Backend chain router",
+      "needs": [
+        "interfaces"
+      ]
+    },
+    "F4": {
+      "owner": "manne",
+      "name": "Wallet connect + SIWE",
+      "needs": [
+        "interfaces"
+      ],
+      "soft_needs": [
+        "abi_roles"
+      ]
+    },
+    "F5": {
+      "owner": "manne",
+      "name": "Anchor evidence button",
+      "needs": [
+        "chain_router"
+      ],
+      "soft_needs": [
+        "abi_case"
+      ]
+    },
+    "F6": {
+      "owner": "manne",
+      "name": "Public verify page",
+      "needs": [
+        "interfaces"
+      ],
+      "soft_needs": [
+        "abi_case"
+      ]
+    },
+    "F7": {
+      "owner": "charan",
+      "name": "Freeze request UI",
+      "needs": [
+        "abi_freeze",
+        "amoy_deployment"
+      ]
+    },
+    "F8": {
+      "owner": "charan",
+      "name": "Exchange portal",
+      "needs": [
+        "abi_freeze",
+        "amoy_deployment"
+      ]
+    },
+    "F9": {
+      "owner": "charan",
+      "name": "Custody timeline UI",
+      "needs": [
+        "chain_indexer"
+      ]
+    },
+    "F9b": {
+      "owner": "abbu",
+      "name": "Event indexer + timeline API",
+      "needs": [
+        "amoy_deployment",
+        "abi_case",
+        "abi_freeze"
+      ]
+    },
+    "F10": {
+      "owner": "abbu",
+      "name": "Security and legal fixes",
+      "needs": []
+    },
+    "F11": {
+      "owner": "abbu",
+      "name": "Demo seed script",
+      "needs": [
+        "amoy_deployment"
+      ]
+    },
+    "F13": {
+      "owner": "sohan",
+      "name": "CI + Slither",
+      "needs": [
+        "case_contract"
+      ]
+    },
+    "F15": {
+      "owner": "charan",
+      "name": "QR code on dossier",
+      "needs": [
+        "chain_router"
+      ]
+    },
+    "F16": {
+      "owner": "charan",
+      "name": "Overdue banner",
+      "needs": [
+        "abi_freeze"
+      ]
+    }
+  }
+}

@@ -1,34 +1,26 @@
-# AGENTS.md — SETU VASP Attribution Engine
+# AGENTS.md
 
-## Project Overview
-Given a suspect cryptocurrency wallet, SETU traces its transaction graph across multiple blockchains (Ethereum, Tron, Bitcoin, Solana) hop-by-hop until it hits an address attributable to a known exchange/Virtual Asset Service Provider (VASP), tags intermediate hops, scores risk, and generates investigation-ready reports and Section 91 CrPC freeze notices for law-enforcement investigators.
+SETU Chain: a blockchain dApp for Indian cybercrime units. It puts police evidence, chain of custody and exchange freeze requests on a public chain, so a court can verify them. The SETU engine (FastAPI + Next.js, wallet tracing, VASP attribution) produces the evidence; the contracts make it tamper-evident.
 
-## Core Architectural Specifications
-- Complete Architecture Specification: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-- REST API Reference & Endpoints: [docs/API.md](docs/API.md)
-- Production Deployment Guide: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
-- VASP Registry & Address Clustering: [docs/VASP_REGISTRY.md](docs/VASP_REGISTRY.md)
-- Data Sources & Explorer Fallbacks: [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md)
-- Attribution Methodology & Scoring: [docs/METHODOLOGY.md](docs/METHODOLOGY.md)
-- ML Model Card & Forensic Evaluation: [docs/MODEL_CARD.md](docs/MODEL_CARD.md)
-- System Boundaries & Assumptions: [docs/LIMITATIONS.md](docs/LIMITATIONS.md)
-- UI Design & Operations Dashboard Specification: [docs/UI_SPECIFICATION.md](docs/UI_SPECIFICATION.md)
+Built for the Elan & nVision 2027 blockchain hackathon (IIT Hyderabad). Round 1 closes 24 Dec 2026, 11:59 PM IST.
 
-## Non-Negotiable Operating Rules
-1. **Preserve Production Integrations:** Maintain compatibility across FastAPI backend, Next.js dashboard, Neo4j/NetworkX graph analysis, and SQLite/PostgreSQL persistence.
-2. **Never Fabricate On-Chain Data:** Use real blockchain APIs (Etherscan, TronGrid, Mempool, Solana RPC) with deterministic fallbacks to verified offline cache (`data/cache/transactions/` and `data/labels/demo_labels.json`).
-3. **Forensic Integrity:** The LLM narrative layer never decides risk scores or entity labels; it strictly explains and summarizes structured intelligence produced by the graph traversal, heuristics engine, and classifier.
-4. **Audit Logging:** Every trace execution, case management action, and statutory notice dispatch writes an immutable audit record to the `audit_log` table.
-5. **Scope Boundaries:** This system performs lawful attribution of wallets to VASPs for law enforcement compliance; it does not profile individuals or attempt privacy-coin deanonymization.
+Stack: Solidity 0.8 + Hardhat + OpenZeppelin 5 (`contracts/`), FastAPI + SQLite (`backend/`), Next.js 14 + wagmi/viem (`frontend/`), target chain Polygon Amoy.
 
-## Implementation Status
-- [x] Multi-rail blockchain adapters (Ethereum, Tron, Bitcoin, Solana)
-- [x] Bounded multi-hop graph traversal engine (BFS, fan-out throttling)
-- [x] LabelStore & 1,595+ verified VASP cluster address dataset
-- [x] Heuristic clustering (sweep consolidation, peeling chains, common-input-ownership)
-- [x] Hybrid ML and mathematical risk scoring engine
-- [x] Case management, JWT/RBAC security, and statutory audit logging
-- [x] Section 91 CrPC legal freeze notice & PDF dossier generator
-- [x] Mock SAHYOG VASP directory & automated disclosure dispatch workflow
-- [x] Interactive Next.js investigator console with Cytoscape graph canvas & Sankey flows
-- [x] Pre-warmed offline benchmarks (77k+ transactions for 0ms demo latency)
+Commands
+- Contracts: `cd contracts && npm ci && npx hardhat test`
+- Backend: `cd backend && pip install -r requirements.txt && python -m uvicorn app.main:app --reload`
+- Backend tests: `pytest tests/unit -q`
+- Frontend: `cd frontend && npm ci && npm run dev` · types: `npx tsc --noEmit`
+- Dependencies between teammates: `python scripts/check_deps.py <feature>` (see below)
+
+Rules
+- On-chain: hashes, roles, workflow states only. Never names, phone numbers, wallet-to-person links or case details.
+- Hash evidence as SHA-256 of canonical JSON (sorted keys, no whitespace) or raw file bytes. Same input must always give the same hash.
+- Contract function signatures and API shapes are fixed in `docs/INTERFACES.md`. Change them only in a PR that also updates that file and is approved by your partner.
+- Every contract state change emits an event; the UI timeline is built from events.
+- Secrets only in `.env` (gitignored). Deploy from a throwaway wallet that holds test tokens only.
+- Code before the `chain-start` tag is prior work (see `docs/PRIOR_WORK.md`). Do not rewrite or re-date it.
+
+Teammates and ownership: `docs/PLAN.md` and `scripts/deps.json`. Before starting a feature, run `python scripts/check_deps.py <feature>`. If it says BLOCKED, ask the named owner to push and merge; do not rebuild their part.
+
+More: `CLAUDE.md`, `.claude/rules/`, `memory-bank/`, `ROADMAP.md`.
