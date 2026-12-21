@@ -32,7 +32,7 @@
     },
     "amoy_deployment": {
       "owner": "sohan",
-      "path": "contracts/deployments/amoy.json"
+      "path": "contracts/deployments/sepolia.json"
     },
     "abi_case": {
       "owner": "sohan",
@@ -65,7 +65,7 @@
     },
     "F2": {
       "owner": "sohan",
-      "name": "Deploy and verify on Amoy",
+      "name": "Deploy and verify on testnet (Sepolia)",
       "needs": [
         "roles_contract",
         "case_contract",

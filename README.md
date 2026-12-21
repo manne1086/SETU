@@ -26,7 +26,7 @@ Only hashes, roles and workflow states go on-chain. Evidence is encrypted and st
 Details: [memory-bank/architecture.md](memory-bank/architecture.md). Function signatures and API shapes: [docs/INTERFACES.md](docs/INTERFACES.md).
 
 ## Deployed contracts
-Network: Polygon Amoy (chain id 80002). Addresses are written to `contracts/deployments/amoy.json` after deployment.
+Network: Ethereum Sepolia (chain id 11155111). Addresses are in `contracts/deployments/sepolia.json`.
 
 | Contract | Address |
 | --- | --- |

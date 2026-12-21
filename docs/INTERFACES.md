@@ -60,7 +60,7 @@ Behaviour:
 - `draft` and `approve` need an open case. `respond` needs ACKNOWLEDGED, so an escalated request can no longer be answered on-chain.
 - ABI files are plain ABI arrays. `contracts/deployments/<network>.json` is `{chainId, admin, contracts: {Name: {address, block, args}}}`.
 
-Deployed addresses: `contracts/deployments/amoy.json`. ABIs: `frontend/lib/abi/*.json` (generated).
+Deployed addresses: `contracts/deployments/sepolia.json` (Sepolia, chain id 11155111). ABIs: `frontend/lib/abi/*.json` (generated).
 
 ## Backend API (prefix `/api/v1`)
 | Endpoint | Owner | Returns |

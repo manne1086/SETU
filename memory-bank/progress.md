@@ -9,6 +9,8 @@
 
 - 2026-12-21: F4-UI wallet connect, SIWE login and role badge at `/chain`. Tested in a browser with a fake wallet and mock backend (`NEXT_PUBLIC_SIWE_MOCK=true`); not yet tried with MetaMask or the real SIWE endpoints.
 
+- 2026-12-21: contracts deployed to Sepolia (`contracts/deployments/sepolia.json`); Etherscan source verification pending.
+
 ## In progress
 - Phase A: contracts and the anchor/verify loop (Gate A: Wed 23 Dec 1 PM)
 

@@ -1,0 +1,28 @@
+{
+  "chainId": 11155111,
+  "admin": "0xEF81D8b86a09e570148E349ebd5D17E19B4c5314",
+  "contracts": {
+    "SetuRoles": {
+      "address": "0x18da8d21F0e810e291E6Cb2B5C772d661ddDb7d6",
+      "block": 12384255,
+      "args": [
+        "0xEF81D8b86a09e570148E349ebd5D17E19B4c5314"
+      ]
+    },
+    "CaseRegistry": {
+      "address": "0x378F20fD84346efDe1B16FDF1ABc4abbf41615ab",
+      "block": 12384256,
+      "args": [
+        "0x18da8d21F0e810e291E6Cb2B5C772d661ddDb7d6"
+      ]
+    },
+    "FreezeRequestManager": {
+      "address": "0xf3bc8d1754D54A5360a71a14c29081a72eB4EF80",
+      "block": 12384257,
+      "args": [
+        "0x18da8d21F0e810e291E6Cb2B5C772d661ddDb7d6",
+        "0x378F20fD84346efDe1B16FDF1ABc4abbf41615ab"
+      ]
+    }
+  }
+}
