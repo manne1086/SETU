@@ -10,8 +10,9 @@ Demo loop: NCRP complaint -> trace -> anchor evidence -> freeze request -> super
 | F1 Contracts: roles, cases, freeze requests | sohan | A | Hardhat tests pass, coverage >= 90% |
 | F2 Deploy and verify on Amoy | sohan | A | Addresses in `contracts/deployments/amoy.json`, source verified |
 | F3 Backend `chain` router | manne | A | Same report gives the same hash; unit test |
-| F4 Wallet connect + SIWE, role from chain | manne | A | Officer logs in with MetaMask |
-| F5 Anchor evidence button | manne | A | One click: pin, MetaMask tx, explorer link |
+| F4 SIWE backend, role from chain | manne | A | Nonce and verify endpoints return a token and on-chain role |
+| F4-UI Wallet connect, SIWE login, role badge | charan | A | Officer logs in with MetaMask |
+| F5 Anchor evidence button | charan | A | One click: pin, MetaMask tx, explorer link |
 | F6 Public verify page | manne | A | Drop a PDF: green anchored / red tampered |
 | F13 CI and Slither | sohan | A | Green CI |
 | F7 Freeze request UI + supervisor EIP-712 | charan | B | Supervisor approves in MetaMask |
@@ -23,9 +24,9 @@ Demo loop: NCRP complaint -> trace -> anchor evidence -> freeze request -> super
 | F12 README, abstract, video, submission | abbu | B | Submitted by Thu 9 PM |
 
 ## Timeline (IST)
-- Mon 21 Dec night: sohan: Hardhat scaffold, `SetuRoles`. manne: wagmi, Amoy config, deploy skeleton. Both: this INTERFACES.md, test tokens, message the organisers.
-- Tue 22 Dec: sohan: `CaseRegistry`, `FreezeRequestManager`, deploy and verify, export ABIs. manne: chain router, SIWE, anchor button, verify page.
-- Wed 23 Dec: sohan: CI, Slither, gas table. manne: switch to Amoy, end-to-end test. **Gate A, 1 PM:** log in, anchor a report, verify page shows green on the deployed site. 1:30 PM: 30-minute handover call, then charan and abbu start.
+- Mon 21 Dec night: sohan: Hardhat scaffold, `SetuRoles`. charan: wagmi, Amoy config, deploy skeleton. Both: this INTERFACES.md, test tokens, message the organisers.
+- Tue 22 Dec: sohan: `CaseRegistry`, `FreezeRequestManager`, deploy and verify, export ABIs. manne: chain router, SIWE backend, verify page. charan: wallet connect, SIWE login, anchor button.
+- Wed 23 Dec: sohan: CI, Slither, gas table. manne: switch to Amoy, end-to-end test. **Gate A, 1 PM:** log in, anchor a report, verify page shows green on the deployed site. 1:30 PM: 30-minute handover call, then abbu starts and charan moves on to F7.
 - Wed 2 PM to Thu 6 PM: Phase B features. Thu 4 to 7 PM: record the video. Thu 9 PM: submit.
 
 ## Fallbacks

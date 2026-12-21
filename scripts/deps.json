@@ -81,7 +81,17 @@
     },
     "F4": {
       "owner": "manne",
-      "name": "Wallet connect + SIWE",
+      "name": "SIWE backend + role from chain",
+      "needs": [
+        "interfaces"
+      ],
+      "soft_needs": [
+        "abi_roles"
+      ]
+    },
+    "F4-UI": {
+      "owner": "charan",
+      "name": "Wallet connect + SIWE login UI",
       "needs": [
         "interfaces"
       ],
@@ -90,7 +100,7 @@
       ]
     },
     "F5": {
-      "owner": "manne",
+      "owner": "charan",
       "name": "Anchor evidence button",
       "needs": [
         "chain_router"
