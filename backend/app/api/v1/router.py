@@ -774,7 +774,7 @@ async def dispatch_analysis_disclosure_request(
 
     raise HTTPException(
         status_code=501,
-        detail="External electronic lawful disclosure API gateway is not configured. Generate the court-admissible Section 94 BNSS / Section 91 Cr.P.C. legal notice PDF or transmit directly via the verified VASP Law Enforcement compliance portal."
+        detail="External electronic lawful disclosure API gateway is not configured. Generate the court-review-ready Section 94 BNSS / Section 91 Cr.P.C. legal notice PDF or transmit directly via the verified VASP Law Enforcement compliance portal."
     )
 
 
@@ -789,7 +789,7 @@ async def download_pdf_dossier(
     db: AsyncSession = Depends(get_db)
 ):
     """
-    Generates and downloads a court-admissible PDF investigation dossier
+    Generates and downloads a court-review-ready PDF investigation dossier
     using ReportLab. Includes official LEA headers, risk badges, VASP attribution
     tables, transaction evidence, SHA-256 chain-of-custody checksums, and
     Section 65B Indian Evidence Act / Section 63 BSA certification.
@@ -933,7 +933,7 @@ async def download_analysis_dossier_zip(
     db: AsyncSession = Depends(get_db)
 ):
     """
-    Generates and downloads the complete 5-asset court-admissible dossier ZIP
+    Generates and downloads the complete 5-asset court-review-ready dossier ZIP
     archive for an active analysis case (Case 5).
     Includes Section 91 PDF, Section 65B PDF, Graph Topography SVG/PNG,
     Ledger CSV with INR & USD, Narrative TXT, and SHA-256 Integrity Manifest.
@@ -1845,3 +1845,7 @@ async def get_ncrp_batch_status(batch_id: str):
 
 
 
+
+from backend.app.api.v1.chain import chain_router, timeline_router
+api_router.include_router(chain_router)
+api_router.include_router(timeline_router)

@@ -1,5 +1,5 @@
 """
-Court-Admissible PDF Investigation Dossier Generator.
+court-review-ready PDF Investigation Dossier Generator.
 
 Renders a formal, publication-quality A4 PDF investigation dossier using ReportLab.
 Designed for submission to Indian courts and law enforcement agencies.
@@ -89,7 +89,7 @@ def _truncate(text: str, max_len: int = 42) -> str:
 
 class PDFDossierGenerator:
     """
-    Generates court-admissible PDF investigation dossiers using ReportLab.
+    Generates court-review-ready PDF investigation dossiers using ReportLab.
 
     Usage:
         generator = PDFDossierGenerator()
@@ -130,7 +130,7 @@ class PDFDossierGenerator:
         police_station: str = "Cyber Crime Police Station",
     ) -> bytes:
         """
-        Generate a complete, court-admissible PDF investigation dossier.
+        Generate a complete, court-review-ready PDF investigation dossier.
 
         Returns:
             bytes: PDF file content

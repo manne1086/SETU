@@ -45,7 +45,7 @@ def map_score_to_estimative_term(score: float) -> str:
 
 class LLMNarrativeService:
     """
-    Generates plain-English, court-admissible forensic intelligence narratives.
+    Generates plain-English, court-review-ready forensic intelligence narratives.
     Utilizes Anthropic Claude API when configured, with seamless, deterministic
     intelligence brief fallback when offline or unconfigured.
     """

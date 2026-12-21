@@ -133,7 +133,7 @@ async def create_case(
 ):
     """
     Creates a new investigation case assigned to the current investigator.
-    Writes an append-only audit log entry for court-admissible chain of custody.
+    Writes an append-only audit log entry for court-review-ready chain of custody.
     """
     if not is_valid_crypto_address(req.suspect_address):
         raise HTTPException(
@@ -667,7 +667,7 @@ async def export_case_pdf(
     db: AsyncSession = Depends(get_db)
 ):
     """
-    Exports a court-admissible PDF investigation dossier for a case.
+    Exports a court-review-ready PDF investigation dossier for a case.
     Enforces RBAC and logs an immutable audit event.
     """
     stmt = select(Case).where(Case.id == case_id)
@@ -895,7 +895,7 @@ async def dispatch_case_disclosure_request(
     # 2. Check if live external electronic disclosure gateway is configured
     raise HTTPException(
         status_code=501,
-        detail="External electronic lawful disclosure API gateway is not configured. Generate the court-admissible Section 94 BNSS / Section 91 Cr.P.C. legal notice PDF or transmit directly via the verified VASP Law Enforcement compliance portal."
+        detail="External electronic lawful disclosure API gateway is not configured. Generate the court-review-ready Section 94 BNSS / Section 91 Cr.P.C. legal notice PDF or transmit directly via the verified VASP Law Enforcement compliance portal."
     )
 
 

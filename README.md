@@ -30,9 +30,9 @@ Network: Ethereum Sepolia (chain id 11155111). Addresses are in `contracts/deplo
 
 | Contract | Address |
 | --- | --- |
-| SetuRoles | _after deploy_ |
-| CaseRegistry | _after deploy_ |
-| FreezeRequestManager | _after deploy_ |
+| SetuRoles | `0x18da8d21F0e810e291E6Cb2B5C772d661ddDb7d6` |
+| CaseRegistry | `0x378F20fD84346efDe1B16FDF1ABc4abbf41615ab` |
+| FreezeRequestManager | `0xf3bc8d1754D54A5360a71a14c29081a72eB4EF80` |
 
 ## Run it locally
 Needs Node 20, Python 3.11, MetaMask.
@@ -49,6 +49,10 @@ python -m uvicorn app.main:app --reload
 cd frontend && npm ci && npm run dev
 ```
 Copy `.env.example` to `.env` and fill the keys listed in [memory-bank/tech-stack.md](memory-bank/tech-stack.md). The engine runs in demo mode on a pre-warmed offline cache of 77,447 real transactions, so no API keys are needed to trace the benchmark wallets (see [DEMO_SCRIPT.md](DEMO_SCRIPT.md)).
+
+Backend JWT signing requires a private `JWT_SECRET_KEY` of at least 32 characters. Generate one with `python -c "import secrets; print(secrets.token_urlsafe(48))"`; the example placeholder will be rejected at startup. Evidence encryption also requires a Fernet key; generate it with `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`. Evidence uploads fail closed until this key is configured. The SIWE endpoints read officer roles from the configured `SetuRoles` contract. The public case timeline is available at `GET /api/v1/chain/case/{caseId}/timeline`.
+
+To add a synthetic case, evidence hash, and freeze draft to the configured testnet, set `CHAIN_RPC_URL`, `DEPLOYER_PRIVATE_KEY` (deployer/admin test wallet), and optionally `SETU_DEPLOYMENT_FILE`, then run `python scripts/seed_demo_chain.py`. This sends transactions and requires testnet gas. Do not use production keys or real case data. Submission abstract and recording checklist: [docs/SUBMISSION.md](docs/SUBMISSION.md).
 
 ## Tests
 ```bash

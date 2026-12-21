@@ -33,7 +33,7 @@ export const EvidenceFeed: React.FC<EvidenceFeedProps> = ({ evidence, className 
                 Forensic Evidence Register
               </h3>
               <span className="font-mono text-[10px] uppercase text-[#9A9A9A]">
-                Court-Admissible Statutory Ledger
+                court-review-ready Statutory Ledger
               </span>
             </div>
           </div>
@@ -67,7 +67,7 @@ export const EvidenceFeed: React.FC<EvidenceFeedProps> = ({ evidence, className 
                 Forensic Evidence Register
               </h3>
               <span className="font-mono text-[10px] uppercase text-[#9A9A9A]">
-                Court-Admissible Statutory Ledger
+                court-review-ready Statutory Ledger
               </span>
             </div>
           </div>

@@ -20,6 +20,12 @@ event OfficerRevoked(address indexed who, bytes32 indexed role)
 
 Behaviour: an address has one scope, so a second role must use the same scope. `grantRole` reverts for the four officer roles (use `grantOfficer`). Revoking or renouncing a role always emits `OfficerRevoked`.
 
+## SIWE role format (backend API)
+- `/auth/siwe/verify` returns `role` as one of the role-name strings `INVESTIGATOR_ROLE`, `SUPERVISOR_ROLE`, `VASP_OFFICER_ROLE`, or `VERIFIER_ROLE`. It does not return a hex hash in this field.
+- The backend maps the returned role name to the on-chain `bytes32` role identifier before calling `SetuRoles.hasRole(bytes32,address)`. The contract identifier is `keccak256(UTF-8 role name)`, matching OpenZeppelin `AccessControl` role constants.
+- `scope` remains the `bytes32` scope rendered as a `0x`-prefixed 64-hex-character string. An unset scope is `0x` followed by 64 zeroes.
+- The JWT and frontend session use the role-name string. Contract calls use the mapped `bytes32` identifier.
+
 ## CaseRegistry (sohan)
 ```
 openCase(bytes32 caseRef, bytes32 metaHash) returns (uint256 caseId)          // INVESTIGATOR

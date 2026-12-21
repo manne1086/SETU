@@ -3,6 +3,10 @@ Authentication and User Management Endpoints.
 """
 
 import logging
+import json
+import re
+import secrets
+import time
 from datetime import timedelta
 from fastapi import APIRouter, Depends, HTTPException, status, Request
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -14,9 +18,32 @@ from backend.app.core.auth import get_current_user, get_optional_current_user
 from backend.app.models.database import get_db, User
 from backend.app.schemas.auth import LoginRequest, TokenResponse, UserCreate, UserResponse
 from backend.app.services.audit.logger import audit_logger, AuditAction, AuditResourceType
+from backend.app.core.security import create_access_token
+from backend.app.core.config import BASE_DIR
+from backend.app.services.chain_siwe import issue_siwe_nonce, verify_siwe
 
 logger = logging.getLogger("app.api.auth")
 auth_router = APIRouter(prefix="/auth", tags=["Authentication & Access Control"])
+
+
+@auth_router.post("/siwe/nonce")
+async def siwe_nonce():
+    return {"nonce": issue_siwe_nonce()}
+
+
+@auth_router.post("/siwe/verify")
+async def siwe_verify(payload: dict):
+    message, signature = payload.get("message"), payload.get("signature")
+    if not isinstance(message, str) or not isinstance(signature, str):
+        raise HTTPException(status_code=400, detail="message and signature are required")
+    try:
+        address, role, scope = verify_siwe(message, signature)
+    except ValueError as exc:
+        raise HTTPException(status_code=401, detail=str(exc)) from exc
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail="On-chain role verification is unavailable") from exc
+    token = create_access_token({"sub": address, "address": address, "role": role, "scope": scope}, timedelta(hours=8))
+    return {"token": token, "address": address, "role": role, "scope": scope}
 
 
 @auth_router.post("/login", response_model=TokenResponse)

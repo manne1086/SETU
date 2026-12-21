@@ -75,7 +75,7 @@ class PriceService:
     Historical crypto price valuation service with in-memory caching.
 
     Provides USD and INR valuations at transaction timestamps for
-    forensic investigation reports and court-admissible dossiers.
+    forensic investigation reports and court-review-ready dossiers.
     """
 
     def __init__(self):

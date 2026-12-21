@@ -1,0 +1,10 @@
+{
+  "chainId": 80002,
+  "admin": "0x0000000000000000000000000000000000000000",
+  "contracts": {
+    "SetuRoles": { "address": "0x0000000000000000000000000000000000000000", "block": 0, "args": [] },
+    "CaseRegistry": { "address": "0x0000000000000000000000000000000000000000", "block": 0, "args": [] },
+    "FreezeRequestManager": { "address": "0x0000000000000000000000000000000000000000", "block": 0, "args": [] }
+  },
+  "note": "Template only. Run the deploy script on Amoy to generate amoy.json; do not use placeholder addresses."
+}

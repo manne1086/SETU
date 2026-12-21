@@ -21,7 +21,7 @@
 ### Mandatory Non-Proof & Legal Disclaimer
 > [!IMPORTANT]
 > **This model provides probabilistic analytical assistance and does not establish beneficial ownership, criminal conduct, or legal responsibility.**
-> Machine learning scores are analytical inferences derived from observable graph topologies and do NOT constitute court-admissible evidence. Official legal freeze notices and judicial requisitions (Section 91 CrPC / Section 94 BNSS) must rely solely on cryptographic transaction hashes, verified on-chain addresses, and independently audited Proof of Reserves provenance records.
+> Machine learning scores are analytical inferences derived from observable graph topologies and do NOT constitute court-review-ready evidence. Official legal freeze notices and judicial requisitions (Section 91 CrPC / Section 94 BNSS) must rely solely on cryptographic transaction hashes, verified on-chain addresses, and independently audited Proof of Reserves provenance records.
 
 ---
 

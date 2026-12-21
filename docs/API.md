@@ -1,4 +1,4 @@
-﻿# SETU REST API Reference
+# SETU REST API Reference
 
 Base URLs:
 - **Production Backend**: `https://setu-backend.onrender.com/api/v1`
@@ -10,7 +10,7 @@ Base URLs:
 ## 1. Multi-Chain Investigation Lifecycle
 
 ### `POST /api/v1/analyze`
-Initiates an asynchronous 1–3 hop VASP attribution analysis on an Ethereum (`0x...`) or Tron (`T...`) address.
+Initiates an asynchronous 1�3 hop VASP attribution analysis on an Ethereum (`0x...`) or Tron (`T...`) address.
 
 #### Request Body:
 ```json
@@ -39,7 +39,7 @@ Initiates an asynchronous 1–3 hop VASP attribution analysis on an Ethereum (`0
 Polls current execution status, node counts, top attribution, and risk assessments.
 
 #### Status Lifecycle:
-`QUEUED` → `FETCHING_DATA` → `BUILDING_GRAPH` → `ANALYZING` → `COMPLETED` / `FAILED`
+`QUEUED` ? `FETCHING_DATA` ? `BUILDING_GRAPH` ? `ANALYZING` ? `COMPLETED` / `FAILED`
 
 ---
 
@@ -59,7 +59,7 @@ Retrieves timestamped audit trail linking each attribution finding to specific t
 ---
 
 ### `GET /api/v1/analysis/{analysis_id}/report?format=json|markdown`
-Generates court-admissible forensic dossiers with cryptographic hashes, Section 65B certificates, and methodology disclaimers.
+Generates court-review-ready forensic dossiers with cryptographic hashes, Section 65B certificates, and methodology disclaimers.
 
 ---
 

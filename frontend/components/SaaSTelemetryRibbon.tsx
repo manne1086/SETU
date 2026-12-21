@@ -123,7 +123,7 @@ export const SaaSTelemetryRibbon: React.FC<SaaSTelemetryRibbonProps> = ({
           </div>
           <div className="flex items-center justify-between text-[11px] font-mono mt-1">
             <span style={{ color: 'var(--cyber-text-dim)' }}>89 Notices Dispatched</span>
-            <span style={{ color: 'var(--semantic-info)' }}>Court-Admissible</span>
+            <span style={{ color: 'var(--semantic-info)' }}>court-review-ready</span>
           </div>
         </div>
       </div>

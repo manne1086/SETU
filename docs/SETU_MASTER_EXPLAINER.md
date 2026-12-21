@@ -268,7 +268,7 @@ If an evaluator, teacher, or police officer asks: *"What did you build and why d
 >  
 > *Under the current police workflow, officers on the SAHYOG portal hit a brick wall because they don't know which exchange to send legal notices to. Tracing it manually takes weeks, and by then the money is gone.*  
 >  
-> *We built **SETU** — an automated forensic intelligence engine. An officer enters an anonymous wallet address. In less than 2 seconds, our engine crawls up to 3 hops across Ethereum, Tron, and Bitcoin, matches transactions against 1,595+ exchange cluster signatures, computes a transparent 5-pillar mathematical confidence score, and instantly generates a court-admissible Section 91 CrPC asset freeze notice addressed directly to the exchange's Nodal Officer via the SAHYOG portal.*  
+> *We built **SETU** — an automated forensic intelligence engine. An officer enters an anonymous wallet address. In less than 2 seconds, our engine crawls up to 3 hops across Ethereum, Tron, and Bitcoin, matches transactions against 1,595+ exchange cluster signatures, computes a transparent 5-pillar mathematical confidence score, and instantly generates a court-review-ready Section 91 CrPC asset freeze notice addressed directly to the exchange's Nodal Officer via the SAHYOG portal.*
 >  
 > *We take what used to take 2 weeks of manual work down to 2 seconds, allowing police to freeze stolen assets before criminals can cash out."*
 

@@ -40,10 +40,6 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
         expected = _fallback_hash(plain_password)
         if hmac.compare_digest(expected, hashed_password):
             return True
-        # Support fallback keys if database was seeded with a different JWT_SECRET_KEY in .env
-        for fallback_key in ("dev-secret-key-change-in-production", "change_this_to_a_secure_random_jwt_secret_in_production"):
-            if hmac.compare_digest(_fallback_hash(plain_password, fallback_key), hashed_password):
-                return True
         return False
 
     if _HAS_BCRYPT:
@@ -124,45 +120,27 @@ def decode_access_token(token: str) -> Optional[Dict[str, Any]]:
     if not token:
         return None
 
-    if token == "demo-token":
-        return {"sub": "investigator", "role": "investigator", "user_id": 2}
-
-    keys_to_try = [
-        settings.JWT_SECRET_KEY,
-        "dev-secret-key-change-in-production",
-        "change_this_to_a_secure_random_jwt_secret_in_production",
-    ]
-
-    for sec_key in keys_to_try:
-        if not sec_key:
-            continue
-        if _HAS_JOSE:
-            try:
-                return jwt.decode(
-                    token,
-                    sec_key,
-                    algorithms=[settings.JWT_ALGORITHM]
-                )
-            except getattr(jwt, "ExpiredSignatureError", JWTError):
-                return None
-            except JWTError:
-                pass
-
-        # Pure-Python JWT verification
+    if _HAS_JOSE:
         try:
-            parts = token.split(".")
-            if len(parts) == 3:
-                h_b64, p_b64, sig_b64 = parts
-                signing_input = f"{h_b64}.{p_b64}".encode("utf-8")
-                expected_sig = _b64url_encode(hmac.new(sec_key.encode("utf-8"), signing_input, hashlib.sha256).digest())
-                if hmac.compare_digest(sig_b64, expected_sig):
-                    payload = json.loads(_b64url_decode(p_b64).decode("utf-8"))
-                    exp = payload.get("exp")
-                    if exp and datetime.now(timezone.utc).timestamp() > exp:
-                        return None
-                    return payload
-        except Exception:
-            pass
+            return jwt.decode(token, settings.JWT_SECRET_KEY, algorithms=[settings.JWT_ALGORITHM])
+        except JWTError:
+            return None
+
+    try:
+        parts = token.split(".")
+        if len(parts) != 3:
+            return None
+        h_b64, p_b64, sig_b64 = parts
+        signing_input = f"{h_b64}.{p_b64}".encode("utf-8")
+        expected_sig = _b64url_encode(hmac.new(settings.JWT_SECRET_KEY.encode("utf-8"), signing_input, hashlib.sha256).digest())
+        if not hmac.compare_digest(sig_b64, expected_sig):
+            return None
+        payload = json.loads(_b64url_decode(p_b64).decode("utf-8"))
+        if payload.get("exp", 0) < datetime.now(timezone.utc).timestamp():
+            return None
+        return payload
+    except Exception:
+        pass
 
     return None
 

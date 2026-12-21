@@ -151,7 +151,7 @@ export const CaseManagementView: React.FC<CaseManagementViewProps> = ({
               </span>
             </div>
             <p className="text-xs text-[#9A9A9A] font-sans pt-0.5">
-              Court-admissible case management with immutable cryptographic audit logging (Rule 6 compliant).
+              court-review-ready case management with immutable cryptographic audit logging (Rule 6 compliant).
             </p>
           </div>
         </div>

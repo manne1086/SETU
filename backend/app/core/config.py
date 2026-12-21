@@ -2,7 +2,7 @@ import os
 from typing import Optional
 from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from pydantic import Field
+from pydantic import Field, field_validator
 
 # Determine project base directory
 BASE_DIR = Path(__file__).resolve().parent.parent.parent.parent
@@ -44,9 +44,17 @@ class Settings(BaseSettings):
     CLAUDE_API_KEY: str = Field(default="", description="Claude API key alias")
 
     # Authentication & Security
-    JWT_SECRET_KEY: str = Field(default="dev-secret-key-change-in-production", description="JWT secret key")
+    JWT_SECRET_KEY: str = Field(min_length=32, description="Required private JWT signing key")
     JWT_ALGORITHM: str = Field(default="HS256", description="JWT algorithm")
     ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(default=1440, description="JWT token expiry in minutes")
+
+    @field_validator("JWT_SECRET_KEY")
+    @classmethod
+    def reject_placeholder_jwt_secret(cls, value: str) -> str:
+        lowered = value.strip().lower()
+        if any(marker in lowered for marker in ("replace-with", "change_this", "your_secret", "example")):
+            raise ValueError("JWT_SECRET_KEY must be a private random value, not an example placeholder")
+        return value
 
     # Database
     DATABASE_URL: str = Field(default="sqlite+aiosqlite:///./data/crypto_trace.db", description="Database connection URL")
