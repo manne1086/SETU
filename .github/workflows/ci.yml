@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         if: hashFiles('contracts/package.json') != ''
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: contracts/package-lock.json
       - run: npm ci
