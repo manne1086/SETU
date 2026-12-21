@@ -80,3 +80,5 @@ CLAUDE.local.md
 *.pem
 *.key
 *.keystore
+contracts/deployments/localhost.json
+contracts/deployments/hardhat.json

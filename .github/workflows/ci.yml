@@ -22,8 +22,10 @@ jobs:
         if: hashFiles('contracts/package.json') != ''
       - run: npx hardhat compile
         if: hashFiles('contracts/package.json') != ''
-      - run: npx hardhat test
+      - run: npx hardhat coverage
         if: hashFiles('contracts/package.json') != ''
+        env:
+          REPORT_GAS: "true"
 
   backend:
     runs-on: ubuntu-latest

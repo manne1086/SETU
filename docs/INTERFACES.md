@@ -18,6 +18,8 @@ event OfficerGranted(address indexed who, bytes32 indexed role, bytes32 scope)
 event OfficerRevoked(address indexed who, bytes32 indexed role)
 ```
 
+Behaviour: an address has one scope, so a second role must use the same scope. `grantRole` reverts for the four officer roles (use `grantOfficer`). Revoking or renouncing a role always emits `OfficerRevoked`.
+
 ## CaseRegistry (sohan)
 ```
 openCase(bytes32 caseRef, bytes32 metaHash) returns (uint256 caseId)          // INVESTIGATOR
@@ -33,6 +35,11 @@ event StatusChanged(uint256 indexed caseId, uint8 status)
 ```
 Anchoring the same hash twice reverts.
 
+Behaviour:
+- `caseId` starts at 1. `getCase(caseId)` returns `(caseRef, metaHash, custodian, status)` and reverts for an unknown case.
+- `anchorEvidence`, `transferCustody` and `setStatus` are for the custodian only, who must still hold the investigator or supervisor role. Custody can go only to an investigator or supervisor.
+- A CLOSED case accepts no evidence, custody transfer or freeze request until it is set back to OPEN.
+
 ## FreezeRequestManager (sohan)
 States: `DRAFTED -> APPROVED -> ACKNOWLEDGED -> RESPONDED`, and `APPROVED|ACKNOWLEDGED -> ESCALATED` after the deadline.
 ```
@@ -47,6 +54,12 @@ event Acknowledged(uint256 indexed id, address indexed officer)
 event Responded(uint256 indexed id, uint8 outcome, bytes32 responseHash)
 event Escalated(uint256 indexed id)
 ```
+Behaviour:
+- `getRequest(id).state`: 0 NONE, 1 DRAFTED, 2 APPROVED, 3 ACKNOWLEDGED, 4 RESPONDED, 5 ESCALATED. `id` starts at 1.
+- EIP-712 domain: name `SetuFreeze`, version `1`, chain id, contract address. Types: `Approval(uint256 id, uint64 deadline, bytes32 noticeHash, uint256 nonce)`; read `nonce` from `nonces(id)`.
+- `draft` and `approve` need an open case. `respond` needs ACKNOWLEDGED, so an escalated request can no longer be answered on-chain.
+- ABI files are plain ABI arrays. `contracts/deployments/<network>.json` is `{chainId, admin, contracts: {Name: {address, block, args}}}`.
+
 Deployed addresses: `contracts/deployments/amoy.json`. ABIs: `frontend/lib/abi/*.json` (generated).
 
 ## Backend API (prefix `/api/v1`)
