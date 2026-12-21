@@ -7,6 +7,8 @@
 
 - 2026-12-21: `contracts/` (SetuRoles, CaseRegistry, FreezeRequestManager), tests, deploy and ABI export scripts, ABIs in `frontend/lib/abi/`. CI green on Node 22: 42 tests, 100% line and 95% branch coverage. Not deployed yet.
 
+- 2026-12-21: F4-UI wallet connect, SIWE login and role badge at `/chain`. Tested in a browser with a fake wallet and mock backend (`NEXT_PUBLIC_SIWE_MOCK=true`); not yet tried with MetaMask or the real SIWE endpoints.
+
 ## In progress
 - Phase A: contracts and the anchor/verify loop (Gate A: Wed 23 Dec 1 PM)
 

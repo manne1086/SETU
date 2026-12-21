@@ -212,6 +212,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
         )}
 
+        <a href="/chain" title="Wallet sign-in" aria-label="Wallet sign-in" className="h-10 w-10 rounded-xl bg-[#1A1A1A] text-[#E5FF8F] border border-[#2A2A2A] hover:border-[#E5FF8F]/50 flex items-center justify-center"><Lock className="h-4 w-4" /></a>
+
         {/* Live Engine Pulse */}
         <div
           className="h-7 w-7 rounded-lg bg-[#1A1A1A] border border-[#2A2A2A] flex items-center justify-center cursor-default group relative"
