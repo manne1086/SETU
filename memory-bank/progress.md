@@ -5,7 +5,7 @@
 ## Done
 - 2026-12-21: project setup files (CLAUDE.md, AGENTS.md, `.claude/`, `.github/`, `docs/`, `memory-bank/`, ROADMAP.md, dependency check). Engine from the September repo is in place and untouched.
 
-- 2026-12-21: `contracts/` (SetuRoles, CaseRegistry, FreezeRequestManager), tests, deploy and ABI export scripts, ABIs in `frontend/lib/abi/`. Compiles; tests NOT yet run (see known issues).
+- 2026-12-21: `contracts/` (SetuRoles, CaseRegistry, FreezeRequestManager), tests, deploy and ABI export scripts, ABIs in `frontend/lib/abi/`. CI green on Node 22: 42 tests, 100% line and 95% branch coverage. Not deployed yet.
 
 ## In progress
 - Phase A: contracts and the anchor/verify loop (Gate A: Wed 23 Dec 1 PM)
